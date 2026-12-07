@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hudson Hollow Stays — Cabin & countryside rentals in the Hudson Valley</title>
+<meta name="claude:search" content="A vacation rental website demo for two Hudson Valley stays: a woodland cabin and a countryside studio. Visitors browse photo galleries, check an availability calendar and send a direct booking request. Soft birch and moss palette with glass navigation, like a boutique cabin rental site.">
+<meta name="description" content="Book direct: a woodland cabin in Middletown and a countryside studio in Montgomery, NY. Hosted by Jenna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F4F1EA;--stone:#DCD6C8;--moss:#8A9A7B;--forest:#2B2A27;--bark:#1C1B19;--leaf:#6F7D62;--paper:#FBFAF6;--muted:#5E665A;--line:rgba(31,36,30,.10);--r:28px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:#EFEBE3;color:var(--bark);font-weight:400;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+h1,h2,h3{font-weight:300;letter-spacing:-.02em;margin:0}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8C7B63;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 24px;font-weight:500;font-size:15px;text-decoration:none;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--forest);color:var(--cream)}.btn-dark:hover{background:var(--bark)}
+.btn-light{background:rgba(255,255,255,.75);color:var(--bark);backdrop-filter:blur(10px)}
+.btn-ghost{background:transparent;color:var(--bark);box-shadow:inset 0 0 0 1px var(--line)}
+/* nav */
+.gl{background:rgba(255,255,255,.14);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.28);color:#fff;transition:background .4s,color .4s,border-color .4s}
+.nav{position:fixed;top:22px;left:clamp(16px,2.4vw,40px);right:clamp(16px,2.4vw,40px);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;padding:10px 22px 10px 14px;border-radius:999px}
+.logo svg{width:34px;height:34px;padding:6px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--bark)}
+.logo b{display:block;font-weight:600;font-size:16px;letter-spacing:-.01em;line-height:1.1}
+.logo small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-top:2px}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:6px;border-radius:999px}
+.nav ul a{display:block;padding:11px 20px;border-radius:999px;text-decoration:none;font-size:15px;color:inherit;opacity:.92;transition:background .3s,color .3s}
+.nav ul a:hover{background:rgba(255,255,255,.16)}
+.nav ul a.on{background:var(--cream);color:var(--bark);opacity:1}
+.nav.solid .gl{background:rgba(244,241,234,.78);border-color:rgba(31,36,30,.08);color:var(--bark);box-shadow:0 10px 30px rgba(31,36,30,.08)}
+.nav.solid ul a:hover{background:rgba(31,36,30,.06)}
+.nav.solid ul a.on{background:var(--bark);color:var(--cream)}
+.menu-btn{display:none;width:48px;height:48px;border-radius:50%;place-items:center}
+.rail{position:fixed;left:clamp(16px,2.4vw,40px);top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:999px;background:rgba(28,27,25,.38);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2)}
+.rail a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:background .3s,color .3s}
+.rail a svg{width:21px;height:21px}
+.rail a:hover{background:rgba(255,255,255,.14)}
+.rail a.on{background:var(--cream);color:var(--bark)}
+.rail .wa-r{background:#25D366;margin-top:6px}.rail .wa-r:hover{background:#1fb859}
+/* hero */
+.hero{padding:12px 0 0}
+.hero-frame{position:relative;height:calc(100vh - 24px);min-height:620px;max-height:980px;border-radius:var(--r);overflow:hidden;margin:0 auto;width:calc(100vw - 24px)}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 7s ease-out}
+.slides img.on{opacity:1;transform:scale(1)}
+.sl-ctrl{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:68px;display:flex;align-items:center;gap:10px;padding:6px;border-radius:999px!important}
+.sl-ctrl button{border:0;background:rgba(255,255,255,.14);color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.sl-ctrl button:hover{background:rgba(255,255,255,.3)}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.45);transition:width .4s,background .4s}.dots i.on{width:22px;background:#fff}
+@media (max-width:640px){.sl-ctrl{bottom:auto;top:16px}}
+.hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,26,22,.62) 0%,rgba(28,26,22,.35) 55%,rgba(28,26,22,.2) 100%),linear-gradient(180deg,rgba(28,26,22,.25) 0%,rgba(28,26,22,0) 25%,rgba(28,26,22,.35) 100%)}
+.hero-copy{position:absolute;left:clamp(24px,9vw,150px);top:max(110px,calc(50vh - 168px));z-index:2;color:#fff;max-width:min(820px,calc(100% - clamp(24px,9vw,150px) - 300px))}
+.hero-copy .eyebrow{line-height:52px;margin:0!important}
+.hero-copy h1{font-size:clamp(34px,4.3vw,66px);line-height:1.06;font-weight:300;letter-spacing:-.03em;white-space:nowrap}
+.acc{color:#D9C6A1}
+.hero-copy p{font-size:clamp(16px,1.4vw,19px);line-height:1.6;opacity:.9;max-width:520px;margin:20px 0 28px;font-weight:300}
+.hero-copy .row{display:flex;gap:12px;flex-wrap:wrap}
+.glass{background:rgba(28,27,25,.32);backdrop-filter:blur(14px) saturate(.6);-webkit-backdrop-filter:blur(14px) saturate(.6);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:22px}
+.float{position:absolute;z-index:2;padding:16px 18px;animation:bob 6s ease-in-out infinite}
+.float b{display:block;font-weight:500;font-size:15px}.float span{font-size:13px;opacity:.85}
+.f1{right:clamp(20px,4vw,56px);top:clamp(130px,20vh,190px)}
+.f2{right:clamp(20px,8vw,140px);bottom:clamp(40px,10vh,110px);animation-delay:-3s;display:flex;gap:12px;align-items:center}
+.f2 .dot{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--forest)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+/* search bar */
+.quick{position:relative;z-index:5;margin:-44px auto 0;width:min(980px,90vw);background:var(--paper);border-radius:999px;display:grid;grid-template-columns:1.3fr 1fr 1fr .8fr auto;gap:0;padding:8px;box-shadow:0 20px 50px rgba(31,36,30,.12)}
+.quick label{display:flex;flex-direction:column;padding:10px 22px;border-right:1px solid var(--line);font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.quick label:nth-last-child(2){border:0}
+.quick select,.quick input{border:0;background:transparent;font:inherit;font-size:15px;color:var(--bark);padding:4px 0 0;outline:none;font-weight:400}
+.quick .btn{border-radius:999px;padding:0 28px}
+/* sections */
+section{padding:clamp(80px,10vw,140px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.head h2{font-size:clamp(34px,4.4vw,60px);line-height:1.04;max-width:720px;margin-top:14px}
+.head p{max-width:400px;color:var(--muted);line-height:1.7;margin:0}
+.stays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.stay{background:var(--paper);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .4s,box-shadow .4s;text-decoration:none;display:flex;flex-direction:column}
+.stay:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(31,36,30,.12)}
+.stay .ph{position:relative;aspect-ratio:4/3.4;overflow:hidden;margin:10px;border-radius:20px}
+.stay .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.stay:hover .ph img{transform:scale(1.06)}
+.tag{position:absolute;left:14px;top:14px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);font-size:12px;font-weight:600;color:var(--forest)}
+.stay .body{padding:10px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.stay h3{font-size:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:7px 12px;border-radius:999px;background:var(--cream);color:var(--muted)}
+.stay .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.arrow{width:42px;height:42px;border-radius:50%;background:var(--forest);color:var(--cream);display:grid;place-items:center;transition:transform .3s}
+.stay:hover .arrow{transform:rotate(-45deg)}
+.soon{background:transparent;box-shadow:inset 0 0 0 1px var(--line);cursor:default;justify-content:center;align-items:flex-start;padding:36px}
+.soon:hover{transform:none;box-shadow:inset 0 0 0 1px var(--line)}
+.soon .ring{width:64px;height:64px;border-radius:50%;background:var(--stone);display:grid;place-items:center;margin-bottom:22px;color:var(--forest)}
+.soon p{color:var(--muted);line-height:1.7}
+/* direct */
+.direct{background:var(--forest);color:var(--cream);border-radius:var(--r);width:min(1360px,96vw);margin:0 auto;padding:clamp(56px,7vw,100px) clamp(24px,6vw,90px);display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.direct .eyebrow{color:#CDBFA8}
+.direct h2{font-size:clamp(34px,4vw,56px);line-height:1.05;margin:14px 0 20px}
+.direct p{opacity:.8;line-height:1.7;font-weight:300}
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.perk{background:rgba(255,255,255,.07);border-radius:22px;padding:24px}
+.perk svg{width:26px;height:26px;color:#CDBFA8}
+.perk b{display:block;font-weight:500;margin:16px 0 6px;font-size:17px}
+.perk span{font-size:14px;opacity:.75;line-height:1.6}
+/* experience */
+.exp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.exp figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;min-height:300px}
+.exp figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
+.exp figure:hover img{transform:scale(1.05)}
+.exp figcaption{position:absolute;left:16px;bottom:16px;padding:14px 18px;max-width:calc(100% - 32px)}
+.exp figcaption b{display:block;font-weight:500}.exp figcaption span{font-size:13px;opacity:.85}
+.e1{grid-column:span 7;grid-row:span 2;min-height:620px!important}.e2{grid-column:span 5}.e3{grid-column:span 5}
+/* eggs + long stay */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--paper);border-radius:var(--r);padding:clamp(28px,4vw,48px)}
+.card h3{font-size:32px;margin:14px 0 12px}
+.card p{color:var(--muted);line-height:1.7}
+.price-row{display:flex;gap:12px;margin:22px 0 0;flex-wrap:wrap}
+.price-pill{background:var(--cream);border-radius:18px;padding:14px 18px}
+.price-pill b{font-size:22px;font-weight:400;display:block}.price-pill span{font-size:13px;color:var(--muted)}
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.rev{background:var(--paper);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.rev q{font-size:19px;line-height:1.5;font-weight:300;quotes:"\201C" "\201D"}
+.rev small{color:var(--muted);margin-top:auto}
+.stars{color:#B08D57;letter-spacing:2px;font-size:14px}
+/* host */
+.host{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.host-ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/4.4;position:relative}
+.host-ph>img{width:100%;height:100%;object-fit:cover}
+.host-tag{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:14px;padding:10px 22px 10px 10px;border-radius:999px;background:rgba(244,241,234,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.host-tag img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 40%}
+.host-tag b{display:block;font-weight:600}.host-tag span{font-size:13px;color:var(--muted)}
+.host h2{font-size:clamp(34px,4vw,54px);line-height:1.05;margin:14px 0 20px}
+.host p{color:var(--muted);line-height:1.8;margin:0 0 14px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 30px}
+/* faq */
+.faq{max-width:860px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:24px 4px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;font-size:20px;font-weight:400}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:200;font-size:28px;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);line-height:1.7;margin:14px 0 0}
+/* footer */
+footer{background:var(--bark);color:var(--cream);border-radius:var(--r) var(--r) 0 0;padding:80px 0 36px;margin-top:40px}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+footer h4{font-weight:500;font-size:14px;margin:0 0 16px;color:#CDBFA8}
+footer a{display:block;text-decoration:none;opacity:.75;margin:8px 0;font-size:14px}
+footer a:hover{opacity:1}
+.big{font-size:clamp(34px,4vw,52px);font-weight:200;line-height:1.05;margin-bottom:24px}
+.copy{display:flex;justify-content:space-between;margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;opacity:.6;flex-wrap:wrap;gap:10px}
+/* property view */
+.pv{display:none;padding-top:120px}
+body.on-prop .home{display:none}body.on-prop .pv{display:block}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:18px}
+.crumbs a{text-decoration:none;cursor:pointer}
+.pv h1{font-size:clamp(36px,5vw,64px);line-height:1.02}
+.pv-sub{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 28px;align-items:center}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,240px);gap:10px;border-radius:var(--r);overflow:hidden}
+.gallery button{border:0;padding:0;overflow:hidden;position:relative;background:var(--stone)}
+.gallery button:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gallery button:hover img{transform:scale(1.05)}
+.allph{position:absolute;right:14px;bottom:14px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.9);font-size:13px;font-weight:600}
+.pv-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);gap:56px;margin-top:48px;align-items:start}
+.pv-block{padding:34px 0;border-bottom:1px solid var(--line)}
+.pv-block:first-child{padding-top:0}
+.pv-block h3{font-size:26px;margin-bottom:18px}
+.pv-block p{color:var(--muted);line-height:1.8;margin:0 0 12px}
+.hl{display:grid;gap:22px}
+.hl div{display:flex;gap:16px}
+.hl svg{flex:none;width:26px;height:26px;color:var(--forest);margin-top:2px}
+.hl b{font-weight:500;display:block;margin-bottom:4px}.hl span{color:var(--muted);font-size:15px;line-height:1.6}
+.amen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 30px}
+.amen div{display:flex;gap:12px;align-items:center;color:var(--bark);font-size:15px}
+.amen svg{width:20px;height:20px;color:var(--leaf);flex:none}
+.beds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bed{border-radius:20px;padding:22px;background:var(--paper)}
+.bed b{display:block;font-weight:500;margin:12px 0 4px}.bed span{color:var(--muted);font-size:14px}
+/* booking card */
+.book{position:sticky;top:110px;background:var(--paper);border-radius:var(--r);padding:28px;box-shadow:0 30px 70px rgba(31,36,30,.10)}
+.book .rate{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.book .rate b{font-size:28px;font-weight:300}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px}
+.cal-h b{font-weight:500}
+.cal-h button{border:0;background:var(--cream);width:36px;height:36px;border-radius:50%}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}
+.cal .dn{color:var(--muted);font-size:11px;padding:6px 0;font-weight:600}
+.cal button{border:0;background:transparent;aspect-ratio:1;border-radius:50%;font-size:14px;color:var(--bark);transition:.15s}
+.cal button:hover:not(:disabled){background:var(--cream)}
+.cal button:disabled{color:#B8B5AC;text-decoration:line-through;cursor:not-allowed}
+.cal button.sel{background:var(--bark);color:var(--cream)}
+.cal button.rng{background:var(--stone);border-radius:0}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:10px 0 18px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.fld{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:12px}
+.fld label{padding:12px 16px;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.fld label+label{border-left:1px solid var(--line)}
+.fld input,.fld select{border:0;background:transparent;font:inherit;font-size:15px;color:var(--bark);outline:none;padding:0;letter-spacing:0;font-weight:400}
+.fld.one{grid-template-columns:1fr}
+.addon{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:18px;background:var(--cream);padding:14px 16px;margin-bottom:12px;font-size:14px}
+.addon select{border:0;background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px}
+.sum{font-size:14px;color:var(--muted);margin:16px 0;display:grid;gap:8px}
+.sum div{display:flex;justify-content:space-between}
+.sum .tot{color:var(--bark);font-weight:600;border-top:1px solid var(--line);padding-top:10px}
+.book .btn{width:100%;justify-content:center}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5}
+.err{color:#9B3B2E;font-size:13px;min-height:18px;margin:4px 0}
+/* lightbox + modal */
+.lb{position:fixed;inset:0;background:rgba(18,21,17,.94);z-index:100;display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;color:#fff}
+.lb-top button,.lb-nav{border:0;background:rgba(255,255,255,.12);color:#fff;width:46px;height:46px;border-radius:50%}
+.lb-main{flex:1;display:flex;align-items:center;justify-content:center;gap:20px;padding:0 24px;min-height:0}
+.lb-main img{max-height:100%;max-width:min(1100px,80vw);border-radius:18px;object-fit:contain}
+.lb-thumbs{display:flex;gap:8px;padding:18px 28px 26px;overflow-x:auto;justify-content:center}
+.lb-thumbs img{width:76px;height:56px;object-fit:cover;border-radius:10px;opacity:.45;cursor:pointer;flex:none}
+.lb-thumbs img.on{opacity:1;outline:2px solid #fff}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--bark);color:var(--cream);padding:16px 22px;border-radius:999px;z-index:120;transition:transform .4s;font-size:14px}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.wa{display:none;position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px rgba(31,36,30,.3)}
+
+/* glass layer for image-free sections */
+body::before{content:"";position:fixed;inset:-80px;background:url(img/cabin-05.jpg) center/cover;filter:blur(46px) saturate(.85);z-index:-2}
+body::after{content:"";position:fixed;inset:0;background:linear-gradient(160deg,rgba(244,241,234,.86),rgba(238,233,223,.78));z-index:-1}
+.stay,.card,.rev,.book,.bed,.soon,.faq{background:rgba(255,255,255,.5);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 40px rgba(60,50,35,.07),inset 0 1px 0 rgba(255,255,255,.85)}
+.soon:hover{box-shadow:0 10px 40px rgba(60,50,35,.07),inset 0 1px 0 rgba(255,255,255,.85)}
+.quick{background:rgba(251,250,246,.74);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.8)}
+.faq{border-radius:var(--r);padding:8px clamp(20px,3vw,40px)}
+details:last-child{border-bottom:0}
+.chip{background:rgba(255,255,255,.62)}
+.price-pill,.addon{background:rgba(255,255,255,.62)}
+.fld{background:rgba(255,255,255,.45);border-color:rgba(255,255,255,.8)}
+.cal button:hover:not(:disabled),.cal-h button{background:rgba(255,255,255,.7)}
+@media (max-width:980px){
+.wa{display:grid}
+.hero-copy{top:auto;bottom:90px;max-width:calc(100% - 48px)}
+.hero-copy h1{white-space:normal}
+.nav ul{display:none}.menu-btn{display:grid}.rail{display:none}.hero-copy{left:24px}
+.nav.open ul{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--paper);color:var(--bark);border-radius:24px;padding:12px}
+.quick{grid-template-columns:1fr 1fr;border-radius:28px}.quick label{border:0}.quick .btn{grid-column:span 2;padding:16px}
+.stays,.reviews{grid-template-columns:1fr 1fr}.direct,.host,.pv-grid,.duo{grid-template-columns:1fr}
+.exp .e1,.exp .e2,.exp .e3{grid-column:span 12;min-height:360px!important}
+.fgrid{grid-template-columns:1fr 1fr}.book{position:static}
+.f1{display:none}
+}
+@media (max-width:640px){
+.stays,.reviews,.perks,.amen,.beds{grid-template-columns:1fr}
+.gallery{grid-template-columns:1fr 1fr;grid-template-rows:260px 140px}.gallery button:first-child{grid-column:span 2;grid-row:span 1}.gallery button:nth-child(n+4){display:none}
+.f2{display:none}.logo small{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="logo gl" href="#" onclick="goHome();return false" aria-label="Hudson Hollow Stays home">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3 5 17h5l-4 6h20l-4-6h5L16 3Z"/><path d="M16 23v6"/></svg>
+    <span><b>Hudson Hollow</b><small>Stays · Hudson Valley</small></span>
+  </a>
+  <ul class="gl" id="links">
+    <li><a href="#top" data-s="top" class="on" onclick="goHome('top')">Home</a></li>
+    <li><a href="#stays" data-s="stays" onclick="goHome('stays')">Stays</a></li>
+    <li><a href="#experience" data-s="experience" onclick="goHome('experience')">Experience</a></li>
+    <li><a href="#reviews" data-s="reviews" onclick="goHome('reviews')">Reviews</a></li>
+    <li><a href="admin.html" target="_blank">Admin</a></li>
+  </ul>
+  <button class="menu-btn gl" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
+</nav>
+<aside class="rail" aria-label="Quick links">
+  <a href="#top" data-s="top" class="on" onclick="goHome('top')" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></a>
+  <a href="#stays" data-s="stays" onclick="goHome('stays')" aria-label="Stays"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18V7M3 13h18v5M21 13v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="10.5" r="1.5"/></svg></a>
+  <a href="#experience" data-s="experience" onclick="goHome('experience')" aria-label="Experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 2-9Z"/></svg></a>
+  <a href="#reviews" data-s="reviews" onclick="goHome('reviews')" aria-label="Reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 4 2.4 5 5.6.8-4 3.9.9 5.5L12 16.6 7.1 19.2l.9-5.5-4-3.9 5.6-.8z"/></svg></a>
+  <a class="wa-r" id="waRail" target="_blank" rel="noopener" aria-label="Message on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.2z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1 2 .8c-.2 1.2-1.2 1.7-2.2 1.7-3 0-6.3-3.3-6.3-6.3 0-1 .5-2 1.7-2.2l.8 2z"/></svg></a>
+</aside>
+
+<main class="home">
+  <header class="hero" id="top">
+    <div class="hero-frame">
+      <div class="slides" id="slides">
+        <img class="on" src="img/cabin-05.jpg" alt="Fire pit and chairs in the woods beside the cabin">
+        <img src="img/cabin-02.jpg" alt="Cozy living room and kitchen inside the cabin" loading="lazy">
+        <img src="img/studio-01.jpg" alt="The countryside studio at sunset" loading="lazy">
+      </div>
+      <div class="sl-ctrl glass" aria-label="Hero photos">
+        <button onclick="slide(-1)" aria-label="Previous photo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <span class="dots" id="dots"><i class="on"></i><i></i><i></i></span>
+        <button onclick="slide(1)" aria-label="Next photo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="hero-copy">
+        <div class="eyebrow" style="color:#EFE6D6;letter-spacing:.28em">Cabin · Studio · Hudson Valley</div>
+        <h1 style="margin-top:6px">Quiet woods. Warm <span class="acc">fires.</span><br>Book direct.</h1>
+        <p>A woodland cabin in Middletown and a countryside studio in Montgomery — hosted personally by Jenna, a Superhost for over four years.</p>
+        <div class="row">
+          <a class="btn btn-light" href="#stays">Explore the stays <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn glass" href="#direct" style="border-radius:999px">Why book direct</a>
+        </div>
+      </div>
+      <div class="glass float f1"><b>Guest favorite</b><span>Top-rated cabin on Airbnb</span></div>
+      <div class="glass float f2"><div class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 2-9Z"/></svg></div><div><b>Fire pit nights</b><span>at both properties</span></div></div>
+    </div>
+    <form class="quick" onsubmit="quickGo(event)">
+      <label>Stay<select id="qStay"><option value="cabin">Cabin in the woods · Middletown</option><option value="studio">Countryside studio · Montgomery</option></select></label>
+      <label>Check in<input type="date" id="qIn"></label>
+      <label>Check out<input type="date" id="qOut"></label>
+      <label>Guests<select id="qG"><option>1</option><option selected>2</option><option>3</option></select></label>
+      <button class="btn btn-dark" type="submit">Search</button>
+    </form>
+  </header>
+
+  <section id="stays">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><div class="eyebrow">Our stays</div><h2>Two hideaways, one host who actually picks up the phone.</h2></div>
+        <p>Each stay has its own page with photos, amenities and a live calendar. Pick your dates and send a request — no booking fees.</p>
+      </div>
+      <div class="stays">
+        <a class="stay reveal" onclick="openProp('cabin')">
+          <div class="ph"><img src="img/cabin-01.jpg" alt="Cabin in the woods" loading="lazy"><span class="tag">Guest favorite</span></div>
+          <div class="body">
+            <div class="eyebrow">Middletown, NY</div>
+            <h3>The Cabin on Tiny Ln</h3>
+            <div class="meta"><span class="chip">3 guests</span><span class="chip">1 bedroom</span><span class="chip">Pets welcome</span><span class="chip">Fire pit</span></div>
+            <div class="foot"><span>Near Highland Lakes State Park</span><span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </div>
+        </a>
+        <a class="stay reveal" onclick="openProp('studio')">
+          <div class="ph"><img src="img/studio-01.jpg" alt="Countryside studio" loading="lazy"><span class="tag">2.5 acres</span></div>
+          <div class="body">
+            <div class="eyebrow">Montgomery, NY</div>
+            <h3>The Countryside Studio</h3>
+            <div class="meta"><span class="chip">3 guests</span><span class="chip">Studio</span><span class="chip">Mountain view</span><span class="chip">Hammock</span></div>
+            <div class="foot"><span>Private entrance and patio</span><span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </div>
+        </a>
+        <div class="stay soon reveal">
+          <div class="ring"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 12 4l9 7v9H3z"/><path d="M12 14v4M10 16h4"/></svg></div>
+          <div class="eyebrow">Coming soon</div>
+          <h3 style="font-size:26px;margin:10px 0">A new stay is on the way</h3>
+          <p>Join the list and get first pick of dates — before it goes live anywhere else.</p>
+          <a class="btn btn-ghost" href="#contact">Notify me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="direct reveal" id="direct">
+    <div>
+      <div class="eyebrow">Why book direct</div>
+      <h2>Same cozy stay. No platform fees in between.</h2>
+      <p>Booking here means you talk to Jenna from the first message, get the best available rate, and never pay a service fee on top.</p>
+      <a class="btn btn-light" style="margin-top:18px" href="#stays">Check dates</a>
+    </div>
+    <div class="perks">
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 9.5c0-1 1-2 3-2s3 1 3 2-1 1.6-3 2-3 1-3 2 1 2 3 2 3-1 3-2M12 5.5v2M12 16.5v2"/></svg><b>No service fees</b><span>The price you see is the price you pay.</span></div>
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H8l-4 4z"/></svg><b>Talk to the host</b><span>Questions answered directly by Jenna.</span></div>
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Long-stay rates</b><span>Weekly and monthly pricing on request.</span></div>
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M11 3v3"/></svg><b>Coffee on arrival</b><span>Coffee and water stocked before you check in.</span></div>
+    </div>
+  </div>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="head reveal"><div><div class="eyebrow">The experience</div><h2>Slow mornings, wildlife and starry nights.</h2></div><p>Deer and turkeys wander past in the morning. Evenings are for the fire pit, the hammock and a sky full of stars.</p></div>
+      <div class="exp">
+        <figure class="e1 reveal"><img src="img/cabin-02.jpg" alt="" loading="lazy"><figcaption class="glass"><b>Cozy inside</b><span>Full kitchen, soft light and a sofa for slow evenings</span></figcaption></figure>
+        <figure class="e2 reveal"><img src="img/cabin-03.jpg" alt="" loading="lazy" style="object-position:50% 60%"><figcaption class="glass"><b>Sleep in</b><span>A queen bed and total quiet</span></figcaption></figure>
+        <figure class="e3 reveal"><img src="img/cabin-06.jpg" alt="" loading="lazy"><figcaption class="glass"><b>Grill on the deck</b><span>Then the fire pit under the trees</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="longstay" style="padding-top:0">
+    <div class="wrap duo">
+      <div class="card reveal">
+        <div class="eyebrow">Long stays</div>
+        <h3>Between homes? Stay a month.</h3>
+        <p>Many guests stay for weeks — while moving, renovating or working nearby. Both stays have a kitchen, Wi-Fi and a dedicated workspace, and we offer weekly and monthly rates.</p>
+        <a class="btn btn-dark" style="margin-top:14px" href="#contact" onclick="presetMsg('Hi Jenna! I\'m interested in a monthly stay.')">Ask about monthly rates</a>
+      </div>
+      <div class="card reveal">
+        <div class="eyebrow">Little extras</div>
+        <h3>Farm-fresh eggs to your door</h3>
+        <p>Add fresh eggs from the farm to your stay and we'll deliver them right to your cabin.</p>
+        <div class="price-row"><div class="price-pill"><b>$4</b><span>One dozen</span></div><div class="price-pill"><b>$6</b><span>Dozen and a half</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" style="padding-top:0">
+    <div class="wrap">
+      <div class="head reveal"><div><div class="eyebrow">Guest words</div><h2>Loved by guests — for one night or one month.</h2></div><p>A few words from recent guests on Airbnb.</p></div>
+      <div class="reviews">
+        <div class="rev reveal"><div class="stars">★★★★★</div><q>Very quiet and secluded, with plenty of wildlife around.</q><small>Turner · stayed with a pet</small></div>
+        <div class="rev reveal"><div class="stars">★★★★★</div><q>Super private with a great yard and fire pit.</q><small>Laurie · stayed about a month</small></div>
+        <div class="rev reveal"><div class="stars">★★★★★</div><q>Deer and turkeys almost every morning. Jenna was a great host!</q><small>Scott · Puyallup, WA</small></div>
+        <div class="rev reveal"><div class="stars">★★★★★</div><q>Best airbnb experience I've had!</q><small>Brendan · New York, NY</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap host">
+      <div class="host-ph reveal"><img src="img/cabin-04.jpg" alt="Living room at the cabin" loading="lazy">
+        <div class="host-tag"><img src="img/jenna.jpg" alt="Jenna, your host"><div><b>Jenna</b><span>Superhost · Montgomery, NY</span></div></div>
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">Your host</div>
+        <h2>Hi, I'm Jenna.</h2>
+        <p>I grew up on Anna Maria Island in Florida, where my family had vacation rentals — so I know the care and upkeep that goes into a place guests love. Today I'm a mom of five, I love to travel, and I'm lucky enough to host here in New York.</p>
+        <p>We put a lot of thought and work into these spaces together as a family, to make them as comfortable and refreshing as you'd hope. And we'll always care for your stay like it was our own.</p>
+        <div class="badges"><span class="chip">Superhost</span><span class="chip">4+ years hosting</span><span class="chip">Identity verified</span><span class="chip">Coffee and water stocked on arrival</span></div>
+        <a class="btn btn-dark" href="#contact">Message Jenna</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="head reveal" style="justify-content:center;text-align:center"><div><div class="eyebrow">FAQ</div><h2>Good to know</h2></div></div>
+      <div class="faq reveal">
+        <details open><summary>How does booking direct work?</summary><p>Pick your dates on a stay's page and send a request. Jenna confirms availability and sends you a secure payment link — no account needed.</p></details>
+        <details><summary>Are pets allowed?</summary><p>Pets are welcome at the Cabin on Tiny Ln. Please mention your pet when you send your request.</p></details>
+        <details><summary>Do I need a car?</summary><p>Yes — both stays are in quiet rural settings. Free parking is included on site.</p></details>
+        <details><summary>Do you offer weekly or monthly rates?</summary><p>Yes. Long stays are very popular — send a message with your dates for a monthly quote.</p></details>
+        <details><summary>What's nearby?</summary><p>The cabin is about a 20-minute walk from Highland Lakes State Park. Both stays are a short drive from Hudson Valley towns, farms and trails.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main class="pv" id="pv"></main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="big">Ready for some quiet?</div><a class="btn btn-light" style="display:inline-flex;opacity:1;color:var(--bark)" id="waFoot" target="_blank" rel="noopener">Message on WhatsApp</a></div>
+      <div><h4>Stays</h4><a onclick="openProp('cabin')" style="cursor:pointer">The Cabin on Tiny Ln</a><a onclick="openProp('studio')" style="cursor:pointer">The Countryside Studio</a><a href="#stays">Coming soon</a></div>
+      <div><h4>Explore</h4><a href="#direct">Why book direct</a><a href="#longstay">Long stays</a><a href="#faq">FAQ</a></div>
+      <div><h4>Contact</h4><a href="tel:+18453814501">+1 845-381-4501</a><a>Hudson Valley, New York</a></div>
+    </div>
+    <div class="copy"><span>© 2026 Hudson Hollow Stays</span><span>Demo by Mohammad Wadho</span></div>
+  </div>
+</footer>
+
+<a class="wa" id="waFab" target="_blank" rel="noopener" aria-label="Message on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.2z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1 2 .8c-.2 1.2-1.2 1.7-2.2 1.7-3 0-6.3-3.3-6.3-6.3 0-1 .5-2 1.7-2.2l.8 2z"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-label="Photo gallery">
+  <div class="lb-top"><span id="lbCount"></span><button onclick="closeLb()" aria-label="Close gallery">✕</button></div>
+  <div class="lb-main"><button class="lb-nav" onclick="lbStep(-1)" aria-label="Previous photo">‹</button><img id="lbImg" alt=""><button class="lb-nav" onclick="lbStep(1)" aria-label="Next photo">›</button></div>
+  <div class="lb-thumbs" id="lbThumbs"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PHONE='18453814501';
+function src(p){return p}
+const DEFAULT_PROPS={
+ cabin:{name:'The Cabin on Tiny Ln',place:'Middletown, New York',tag:'Guest favorite',rate:null,cleaning:null,max:3,
+  chips:['Tiny home','3 guests','1 bedroom','3 beds','1 bath','Pets welcome'],
+  about:['Enjoy the sounds of nature in this unique cabin — hidden in the woods, yet centrally located near everything you need for a weekend getaway or a long-term stay.','Spend your days on the patio, in the hammock or around the fire pit, and keep an eye out for deer and turkeys in the morning.'],
+  hl:[['Wooded Middletown setting','Highland Lakes State Park is about a 20-minute walk away, with woods all around.'],['Fire pit, patio and hammock','Easy to spend whole days outdoors among the trees. Grill on the deck.'],['Great for long stays','Many guests stay for weeks — kitchen, Wi-Fi and a dedicated workspace included.']],
+  beds:[['Bedroom','1 queen bed, 1 sofa bed'],['Living room','1 double bed']],
+  amen:['Kitchen','Wi-Fi','Dedicated workspace','Free parking on premises','Pets allowed','Fire pit','Hammock','Grill on the deck','Step-free bedroom access','Step-free bathroom'],
+  eggs:true,
+  photos:['img/cabin-01.jpg','img/cabin-02.jpg','img/cabin-03.jpg','img/cabin-04.jpg','img/cabin-05.jpg','img/cabin-06.jpg','img/cabin-07.jpg','img/cabin-08.jpg','img/cabin-09.jpg','img/cabin-10.jpg','img/cabin-11.jpg','img/cabin-12.jpg','img/cabin-13.jpg','img/cabin-14.jpg']},
+ studio:{name:'The Countryside Studio',place:'Montgomery, New York',tag:'2.5 acres',rate:null,cleaning:null,max:3,
+  chips:['Entire studio','3 guests','1 queen bed','1 bath','Private entrance'],
+  about:['A comfortable studio with everything you need for a relaxing stay, set on 2.5 quiet acres in rural Montgomery.','Step into the backyard to unwind and gaze at the stars — seasonal outdoor furniture and the garden are yours to enjoy. All essentials are included; just bring your personal items.'],
+  hl:[['Quiet country setting','2.5 acres in Montgomery, NY. You\'ll need a car — free parking is included.'],['Private patio and grounds','Gas grill, fire pit, hammock and outdoor seating.'],['Your own entrance','A private studio with a separate ground-level entrance and a lit path.']],
+  beds:[['Living area','1 queen bed']],
+  amen:['Mountain view','Garden view','Kitchen','Wi-Fi','Dedicated workspace','Free parking','Gas grill','Fire pit','Hammock','Private entrance'],
+  eggs:false,
+  photos:['img/studio-01.jpg','img/studio-02.jpg','img/studio-03.jpg','img/studio-04.jpg','img/studio-05.jpg','img/studio-06.jpg','img/studio-07.jpg','img/studio-08.jpg','img/studio-09.jpg','img/studio-10.jpg','img/studio-11.jpg']}
+};
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+const settings=store('hh_settings')||{};
+const PROPS=JSON.parse(JSON.stringify(DEFAULT_PROPS));
+for(const k in PROPS){if(settings[k]){PROPS[k].rate=settings[k].rate??null;PROPS[k].cleaning=settings[k].cleaning??null}}
+function blocked(key){const s=store('hh_blocked')||{};const b=store('hh_bookings')||seedBookings();const out=new Set(s[key]||[]);b.filter(x=>x.prop===key&&x.status!=='cancelled').forEach(x=>{let d=new Date(x.in+'T00:00');const e=new Date(x.out+'T00:00');while(d<e){out.add(iso(d));d.setDate(d.getDate()+1)}});return out}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+function seedBookings(){const b=[
+ {id:'HH-1042',prop:'cabin',name:'Sarah M.',email:'sarah@example.com',phone:'+1 914 555 0101',in:addDays(3),out:addDays(6),guests:2,eggs:'1 dozen',status:'confirmed',created:addDays(-6),note:'Bringing our dog'},
+ {id:'HH-1043',prop:'studio',name:'Daniel R.',email:'dan@example.com',phone:'+1 845 555 0144',in:addDays(9),out:addDays(12),guests:2,eggs:'',status:'pending',created:addDays(-1),note:''},
+ {id:'HH-1044',prop:'cabin',name:'Priya K.',email:'priya@example.com',phone:'+1 201 555 0190',in:addDays(14),out:addDays(44),guests:1,eggs:'1.5 dozen',status:'confirmed',created:addDays(-10),note:'Monthly stay — moving to the area'},
+ {id:'HH-1039',prop:'studio',name:'Mike & Ana',email:'mike@example.com',phone:'+1 973 555 0122',in:addDays(-8),out:addDays(-5),guests:2,eggs:'',status:'done',created:addDays(-20),note:''}];
+ store('hh_bookings',b);return b}
+let cur=null,sel={in:null,out:null},calMonth=new Date();calMonth.setDate(1);
+const ico={check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5 10 17l9-10"/></svg>',leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19 13 11"/></svg>',bed:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B2A27" stroke-width="1.6"><path d="M3 18V7M3 13h18v5M21 13v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="10.5" r="1.5"/></svg>'};
+function openProp(key,keep){cur=key;const p=PROPS[key];if(!keep){sel={in:null,out:null}}
+ const ph=p.photos;
+ document.getElementById('pv').innerHTML=`<div class="wrap">
+ <div class="crumbs"><a onclick="goHome('stays')">Stays</a><span>/</span><span>${p.name}</span></div>
+ <h1>${p.name}</h1>
+ <div class="pv-sub"><span class="chip" style="background:var(--forest);color:var(--cream)">${p.tag}</span><span class="chip">${p.place}</span><span class="chip">Hosted by Jenna · Superhost</span></div>
+ <div class="gallery">${ph.slice(0,5).map((u,i)=>`<button onclick="openLb(${i})" aria-label="Open photo ${i+1}"><img src="${src(u,i?720:1200)}" alt="${p.name} photo ${i+1}">${i===4?`<span class="allph">Show all ${ph.length} photos</span>`:''}</button>`).join('')}</div>
+ <div class="pv-grid"><div>
+  <div class="pv-block"><div class="meta">${p.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>
+  <div class="pv-block"><div class="hl">${p.hl.map(h=>`<div>${ico.leaf}<div><b>${h[0]}</b><span>${h[1]}</span></div></div>`).join('')}</div></div>
+  <div class="pv-block"><h3>About this stay</h3>${p.about.map(a=>`<p>${a}</p>`).join('')}</div>
+  <div class="pv-block"><h3>Where you'll sleep</h3><div class="beds">${p.beds.map(b=>`<div class="bed">${ico.bed}<b>${b[0]}</b><span>${b[1]}</span></div>`).join('')}</div></div>
+  <div class="pv-block"><h3>What this place offers</h3><div class="amen">${p.amen.map(a=>`<div>${ico.check}${a}</div>`).join('')}</div></div>
+  ${p.eggs?`<div class="pv-block"><h3>Farm-fresh eggs</h3><p>Fresh eggs delivered right to your cabin — a dozen for $4, or a dozen and a half for $6. Add them in your booking request.</p></div>`:''}
+  <div class="pv-block" style="border:0"><h3>Good to know</h3><p>Coffee and water stocked on arrival · A car is needed · Free parking on site · Check-in and checkout times confirmed with your booking</p></div>
+ </div>
+ <aside class="book" aria-label="Booking">
+  <div class="rate"><div><b id="rateTxt">${p.rate?'$'+p.rate:'Add dates'}</b> <span style="color:var(--muted)">${p.rate?'/ night':'for rates'}</span></div><span class="chip">No booking fees</span></div>
+  <div class="cal-h"><button onclick="moveCal(-1)" aria-label="Previous month">‹</button><b id="calTitle"></b><button onclick="moveCal(1)" aria-label="Next month">›</button></div>
+  <div class="cal" id="cal"></div>
+  <div class="legend"><span><i style="background:var(--forest)"></i>Selected</span><span><i style="background:#D9D6CD"></i>Booked</span></div>
+  <div class="fld"><label>CHECK-IN<input id="bIn" type="date" onchange="manualDates()"></label><label>CHECKOUT<input id="bOut" type="date" onchange="manualDates()"></label></div>
+  <div class="fld"><label>NAME<input id="bName" placeholder="Your name" autocomplete="name"></label><label>GUESTS<select id="bG">${Array.from({length:p.max},(_,i)=>`<option ${i==1?'selected':''}>${i+1}</option>`).join('')}</select></label></div>
+  <div class="fld one"><label>EMAIL OR PHONE<input id="bContact" placeholder="name@email.com" autocomplete="email"></label></div>
+  ${p.eggs?`<div class="addon"><span>Farm-fresh eggs</span><select id="bEggs" onchange="summary()"><option value="">No thanks</option><option value="4">1 dozen · $4</option><option value="6">1.5 dozen · $6</option></select></div>`:''}
+  <div class="sum" id="sum"></div>
+  <div class="err" id="bErr" role="alert"></div>
+  <button class="btn btn-dark" onclick="sendReq()">Request to book</button>
+  <div class="note">You won't be charged yet. Jenna confirms your dates and sends a secure payment link.</div>
+ </aside></div></div>`;
+ document.body.classList.add('on-prop');window.scrollTo({top:0});history.replaceState(null,'','#'+key);
+ if(sel.in){calMonth=new Date(sel.in+'T00:00');calMonth.setDate(1)}else{calMonth=new Date();calMonth.setDate(1)}
+ renderCal();syncInputs();summary();navState()}
+function goHome(id){if(document.body.classList.contains('on-prop')){document.body.classList.remove('on-prop');history.replaceState(null,'',' ');setTimeout(()=>{if(id)document.getElementById(id).scrollIntoView();else window.scrollTo({top:0});navState()},20)}document.getElementById('nav').classList.remove('open')}
+function moveCal(n){calMonth.setMonth(calMonth.getMonth()+n);renderCal()}
+function renderCal(){const b=blocked(cur);const y=calMonth.getFullYear(),m=calMonth.getMonth();document.getElementById('calTitle').textContent=calMonth.toLocaleString('en-US',{month:'long',year:'numeric'});
+ const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),today=iso(new Date());let h='SMTWTFS'.split('').map(d=>`<div class="dn">${d}</div>`).join('');
+ for(let i=0;i<first;i++)h+='<div></div>';
+ for(let d=1;d<=days;d++){const k=iso(new Date(y,m,d));const dis=k<today||b.has(k);let c='';if(k===sel.in||k===sel.out)c='sel';else if(sel.in&&sel.out&&k>sel.in&&k<sel.out)c='rng';h+=`<button class="${c}" ${dis?'disabled':''} onclick="pick('${k}')" aria-label="${k}">${d}</button>`}
+ document.getElementById('cal').innerHTML=h}
+function rangeFree(a,z){const b=blocked(cur);let d=new Date(a+'T00:00');const e=new Date(z+'T00:00');while(d<e){if(b.has(iso(d)))return false;d.setDate(d.getDate()+1)}return true}
+function pick(k){if(!sel.in||sel.out||k<=sel.in){sel={in:k,out:null}}else{if(!rangeFree(sel.in,k)){sel={in:k,out:null};err('Those dates include a booked night — choose another range.')}else{sel.out=k;err('')}}renderCal();syncInputs();summary()}
+function syncInputs(){const i=document.getElementById('bIn'),o=document.getElementById('bOut');if(i){i.value=sel.in||'';o.value=sel.out||''}}
+function manualDates(){const a=document.getElementById('bIn').value,z=document.getElementById('bOut').value;sel={in:a||null,out:z&&a&&z>a?z:null};if(a){calMonth=new Date(a+'T00:00');calMonth.setDate(1)}renderCal();summary()}
+function nights(){return sel.in&&sel.out?Math.round((new Date(sel.out)-new Date(sel.in))/864e5):0}
+function summary(){const p=PROPS[cur],n=nights(),eg=+(document.getElementById('bEggs')?.value||0);const el=document.getElementById('sum');if(!n){el.innerHTML='<div><span>Select check-in and checkout on the calendar</span></div>';return}
+ if(!p.rate){el.innerHTML=`<div><span>${n} night${n>1?'s':''}</span><span>${fmt(sel.in)} → ${fmt(sel.out)}</span></div>${eg?`<div><span>Farm-fresh eggs</span><span>$${eg}</span></div>`:''}<div class="tot"><span>Total</span><span>Quoted by Jenna</span></div>`;return}
+ const base=p.rate*n,cl=p.cleaning||0;el.innerHTML=`<div><span>$${p.rate} × ${n} night${n>1?'s':''}</span><span>$${base}</span></div>${cl?`<div><span>Cleaning fee</span><span>$${cl}</span></div>`:''}${eg?`<div><span>Farm-fresh eggs</span><span>$${eg}</span></div>`:''}<div><span>Service fee</span><span>$0</span></div><div class="tot"><span>Total</span><span>$${base+cl+eg}</span></div>`}
+function fmt(k){return new Date(k+'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+function err(t){const e=document.getElementById('bErr');if(e)e.textContent=t}
+function sendReq(){const p=PROPS[cur],name=document.getElementById('bName').value.trim(),c=document.getElementById('bContact').value.trim(),g=document.getElementById('bG').value,egSel=document.getElementById('bEggs'),eg=egSel&&egSel.value?egSel.options[egSel.selectedIndex].text.split(' · ')[0]:'';
+ if(!nights())return err('Choose your check-in and checkout dates first.');if(!name)return err('Add your name.');if(!c)return err('Add an email or phone so Jenna can reply.');err('');
+ const b=store('hh_bookings')||seedBookings();const id='HH-'+(1041+b.length);
+ b.unshift({id,prop:cur,name,email:c.includes('@')?c:'',phone:c.includes('@')?'':c,in:sel.in,out:sel.out,guests:+g,eggs:eg,status:'pending',created:iso(new Date()),note:''});store('hh_bookings',b);store('hh_new',(store('hh_new')||0)+1);
+ const msg=`Hi Jenna! I'd like to book ${p.name}.%0A📅 ${fmt(sel.in)} → ${fmt(sel.out)} (${nights()} nights)%0A👥 ${g} guest(s)${eg?'%0A🥚 Eggs: '+eg:''}%0AName: ${encodeURIComponent(name)}%0AContact: ${encodeURIComponent(c)}%0ARef: ${id}`;
+ toast('Request sent — opening WhatsApp to message Jenna');renderCal();setTimeout(()=>window.open('https://wa.me/'+PHONE+'?text='+msg,'_blank'),900)}
+function quickGo(e){e.preventDefault();const a=document.getElementById('qIn').value,z=document.getElementById('qOut').value;sel={in:a||null,out:a&&z>a?z:null};openProp(document.getElementById('qStay').value,true)}
+function presetMsg(t){document.getElementById('waFoot').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(t)}
+let lbI=0;function openLb(i){lbI=i;const p=PROPS[cur];document.getElementById('lbThumbs').innerHTML=p.photos.map((x,j)=>`<img src="${src(x,240)}" alt="" onclick="openLb(${j})" class="${j===i?'on':''}">`).join('');document.getElementById('lbImg').src=src(p.photos[i],1440);document.getElementById('lbCount').textContent=(i+1)+' / '+p.photos.length;document.getElementById('lb').classList.add('open')}
+function lbStep(n){const L=PROPS[cur].photos.length;openLb((lbI+n+L)%L)}
+function closeLb(){document.getElementById('lb').classList.remove('open')}
+document.getElementById('lb').addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')lbStep(1);if(e.key==='ArrowLeft')lbStep(-1)});
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2800)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+['waFoot','waFab','waRail'].forEach(id=>document.getElementById(id).href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Hi Jenna! I found Hudson Hollow Stays and have a question.'));
+document.getElementById('qIn').min=iso(new Date());
+if(location.hash==='#cabin'||location.hash==='#studio')openProp(location.hash.slice(1));
+if(!store('hh_bookings'))seedBookings();
+
+function navState(){const navEl=document.getElementById('nav');const onProp=document.body.classList.contains('on-prop');const hero=document.getElementById('top');navEl.classList.toggle('solid',onProp||window.scrollY>hero.offsetHeight-110);
+ let cur='top';if(!onProp){['stays','experience','reviews'].forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<window.innerHeight*.45)cur=id})}else cur='stays';
+ document.querySelectorAll('[data-s]').forEach(a=>a.classList.toggle('on',a.dataset.s===cur))}
+addEventListener('scroll',navState,{passive:true});navState();
+let si=0,st;const S=document.querySelectorAll('#slides img'),D=document.querySelectorAll('#dots i');
+function slide(n){S[si].classList.remove('on');D[si].classList.remove('on');si=(si+n+S.length)%S.length;S[si].classList.add('on');D[si].classList.add('on');auto()}
+function auto(){clearInterval(st);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)st=setInterval(()=>slide(1),6000)}
+auto();
+</script>
+</body>
+</html>
